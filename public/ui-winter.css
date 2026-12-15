@@ -1,0 +1,170 @@
+/* NORDMANN winter UI. Panels are drawn in CSS so they fit any dimensions. */
+:root{
+ --winter-night:#071a39;
+ --winter-panel:#102b4d;
+ --winter-ice:#a9d8ee;
+ --winter-soft:#dceffc;
+ --winter-gold:#ffda67;
+ --winter-warning:#ffcc7b;
+}
+body{background-color:#071a39;color:#f5fbff}
+.panel,.panel.gold,.show-panel,.show-screen .mission-panel,
+#normal-instruction.panel.gold,#event.special-event,.phase-banner-inner,
+.show-screen .phase-banner.show .phase-banner-inner{
+ border:3px solid var(--winter-ice);
+ border-image:none;
+ outline:0;
+ background:linear-gradient(145deg,#173b60,#0a2343);
+ box-shadow:inset 0 0 0 2px #285678,0 5px 0 #020d22;
+ color:#f5fbff;
+}
+.panel,.panel.gold{margin:14px 3px;padding:18px}
+.show-panel{overflow:visible}
+.show-panel::before,.show-panel::after,.panel::before,.panel::after,.phase-banner-inner::before,.phase-banner-inner::after{content:none;display:none}
+.panel.gold .label,.mission-kicker,.phase-banner-kicker,#event.special-event .label{
+ display:inline-block;
+ color:#10233a;
+ background:var(--winter-gold);
+ border:2px solid #fff0b0;
+ box-shadow:2px 3px #72561d;
+ padding:5px 9px;
+ font-size:clamp(10px,1vw,14px);
+ letter-spacing:.08em;
+}
+#normal-instruction.panel.gold{min-height:0;margin:14px 3px;padding:18px}
+#normal-instruction .big{margin:12px 0;color:#fff;line-height:1.15}
+#normal-instruction .instruction-meter,#event .meter,.show-screen .event-panel .meter{border:3px solid #cceaf8;background:#05162f;box-shadow:none}
+#event.special-event,.screen .event-panel,.show-screen .mission-panel{border-color:#e4c67a;box-shadow:inset 0 0 0 2px #6c603d,0 5px 0 #020d22}
+#event.special-event{padding:18px;text-align:center}
+#event.special-event h2,.event-panel h2{color:#ffe28c;text-shadow:2px 3px #453820}
+#event.special-event .event-instruction,.event-call{color:#fff;font-size:clamp(17px,4vw,25px);line-height:1.2}
+#event .event-power{border-radius:8px;filter:none}
+#event .event-swipe{border:3px dashed var(--winter-gold);border-radius:4px;background:#0a2145;color:var(--winter-gold)}
+.phase-banner-inner,.show-screen .phase-banner.show .phase-banner-inner{
+ width:min(90vw,720px);min-height:0;padding:40px 32px;
+ box-shadow:inset 0 0 0 2px #285678,0 8px 0 #020d22,0 0 35px #60b4dc66;
+}
+.phase-banner strong{font-size:clamp(28px,7vw,72px);line-height:1.05;overflow-wrap:anywhere;color:#fff2b0;text-shadow:3px 4px #72561d;margin:18px 0}
+.show-screen .event-panel:not(.hide){position:fixed;box-shadow:inset 0 0 0 2px #6c603d,0 0 0 100vmax #02091de8,0 0 40px #5ca9d75c;animation:event-takeover .35s ease-out}
+.render-control{aspect-ratio:1;filter:drop-shadow(0 4px 0 #020b20)}
+.render-control>img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
+.render-header~#game .control-grid{gap:7px;padding:2px 3px}
+.render-title{color:#f5fbff;text-shadow:1px 2px #00102b}
+.render-control .render-value{background:#ffdf4c;border-color:#fff6ba;color:#17233a}
+.sound-toggle,.crew-badge,.chip{border-color:#a9d8ee;background:#12365f}
+:focus-visible{outline:3px solid #fff5a4;outline-offset:3px}
+@media(max-width:700px){
+ .panel,.panel.gold,#normal-instruction.panel.gold,#event.special-event{margin:12px 3px;padding:14px}
+ .phase-banner-inner,.show-screen .phase-banner.show .phase-banner-inner{padding:28px 20px}
+ .show-screen .event-panel:not(.hide){width:94vw;padding:20px}
+ .render-header~#game .control-grid{gap:5px}
+}
+@media(prefers-reduced-motion:reduce){.show-screen .event-panel:not(.hide),.phase-banner.show .phase-banner-inner{animation:none}}
+/* During events, place the actionable card before the route on narrow screens. */
+@media(max-width:700px){
+ #game:not(.hide):has(#event:not(.hide)){display:flex;flex-direction:column}
+ #game:has(#event:not(.hide)) .game-toolbar{order:-2}
+ #game:has(#event:not(.hide)) #event{order:-1}
+}
+
+/* Sleigh command room: fixed artwork is a backdrop, never a stretched frame. */
+body{
+ background-color:#06142f;
+ background-image:linear-gradient(#04112bb8,#04112bd9),url('/art/sleigh-command-room.png');
+ background-position:center center;background-size:cover;background-repeat:no-repeat;background-attachment:fixed;
+}
+.show-screen{background:transparent}
+.panel,.panel.gold,.show-panel,.show-screen .mission-panel,
+#normal-instruction.panel.gold,#event.special-event,.phase-banner-inner,
+.show-screen .phase-banner.show .phase-banner-inner{
+ background:linear-gradient(145deg,#173b56f5,#0b213ef7);
+ border:3px solid #82b8ce;
+ box-shadow:inset 0 0 0 2px #345d75,0 5px 0 #020b1a,0 0 16px #2b739b20;
+}
+#event.special-event,.screen .event-panel,.show-screen .mission-panel{border-color:#e0bb6c;box-shadow:inset 0 0 0 2px #80623f,0 5px 0 #020b1a}
+.label,.eyebrow,.brand-kicker{color:#abd9e9;letter-spacing:.13em}
+.phase,.phase-title{color:#91f0ca;text-shadow:2px 3px #194b42}
+.progress-number,.route-head span:last-child{color:#ffdc81}
+#normal-instruction .big,.event-call{color:#fffdf1}
+.panel.gold .label,.mission-kicker,.phase-banner-kicker,#event.special-event .label{background:#e8c179;color:#152238;border-color:#ffe8b0;box-shadow:2px 3px #6b4c29}
+.meter{border-color:#b7dbe7;box-shadow:inset 0 0 0 2px #32566a}
+.sound-toggle{border-color:#83b8cd;background:#0e2943;color:#e3f4f8}
+.btn{background:#62d3a5;border-color:#c4ffe7;color:#092b26;box-shadow:inset -4px -5px 0 #258d70,inset 4px 4px 0 #a8f5d2,0 6px 0 #10463d,4px 9px 0 #020b20}
+.btn.alt{background:#e9c27b;border-color:#fff0bd;color:#17233a;box-shadow:inset -4px -5px #ad8147,0 6px 0 #614a2c}
+.show-header{border-bottom-color:#94c8d8}
+.show-header:after{background:#ecc77e;box-shadow:0 0 9px #f4c57470}
+.crew-avatar{border-color:#c7e9ef}
+@media(max-width:700px){body{background-position:22% center;background-size:auto 100vh}}
+/* Keep the panoramic room visible at its natural aspect ratio. */
+body{background-image:linear-gradient(#04112b77,#04112baa),url('/art/sleigh-command-room.png');background-size:100% 100%,100% auto;background-position:center,center top;background-repeat:no-repeat;background-attachment:fixed}
+@media(max-width:700px){body{background-size:100% 100%,auto 100vh;background-position:center,15% top}}
+
+/* The command-room character belongs to the instruments, not a room backdrop. */
+body{
+ background-color:#06142f;
+ background-image:radial-gradient(circle at 8% 12%,#fff 0 1px,transparent 2px),radial-gradient(circle at 76% 18%,#b4d7ff 0 1px,transparent 2px),linear-gradient(160deg,#04102e,#0c2450 65%,#07142f);
+ background-position:0 0,0 0,center;background-size:120px 130px,190px 160px,100% 100%;background-repeat:repeat,repeat,no-repeat;background-attachment:scroll;
+}
+.panel,.panel.gold,.show-panel,.show-screen .mission-panel,
+#normal-instruction.panel.gold,#event.special-event,.phase-banner-inner,
+.show-screen .phase-banner.show .phase-banner-inner{
+ border:4px solid #31546c;
+ outline:2px solid #b6dce9;outline-offset:-5px;
+ background-color:#0a2440;
+ background-image:
+  radial-gradient(circle,#f9e3a8 0 2px,#9b753d 2px 4px,#122940 4px 5px,transparent 5px),
+  radial-gradient(circle,#f9e3a8 0 2px,#9b753d 2px 4px,#122940 4px 5px,transparent 5px),
+  radial-gradient(circle,#f9e3a8 0 2px,#9b753d 2px 4px,#122940 4px 5px,transparent 5px),
+  radial-gradient(circle,#f9e3a8 0 2px,#9b753d 2px 4px,#122940 4px 5px,transparent 5px),
+  linear-gradient(180deg,#1d4764,#112d4a 15%,#0b2340 100%);
+ background-position:9px 9px,calc(100% - 9px) 9px,9px calc(100% - 9px),calc(100% - 9px) calc(100% - 9px),center;
+ background-size:12px 12px,12px 12px,12px 12px,12px 12px,100% 100%;background-repeat:no-repeat;
+ box-shadow:inset 0 0 0 3px #153d5a,inset 0 6px 0 #72a8bd,0 6px 0 #020b1a;
+}
+.panel,.panel.gold{padding:24px}
+#normal-instruction.panel.gold,#event.special-event{padding:24px}
+.screen .show-panel{padding:20px}
+#event.special-event,.screen .event-panel,.show-screen .mission-panel{border-color:#9c7945;outline-color:#f1d393;box-shadow:inset 0 0 0 3px #574126,inset 0 6px 0 #dbbd78,0 6px 0 #020b1a}
+.show-screen .event-panel:not(.hide){box-shadow:inset 0 0 0 3px #574126,inset 0 6px 0 #dbbd78,0 0 0 100vmax #02091de8,0 0 35px #e4ba6a55}
+.label,.eyebrow,.brand-kicker{color:#b4dbe8;letter-spacing:.13em}
+#normal-instruction .big,.event-call,.phase-title{font-variant-numeric:tabular-nums}
+.delivery-track{border-color:#9dcbdc;box-shadow:inset 0 0 0 3px #284f68,0 4px 0 #020b1a}
+input{background:#07192d;border-color:#95bfd1;box-shadow:inset 0 3px 0 #020e1d}
+.btn,.sound-toggle{letter-spacing:.04em}
+@media(max-width:700px){
+ .panel,.panel.gold,#normal-instruction.panel.gold,#event.special-event{padding:18px}
+ .screen .show-panel{padding:16px}
+}
+
+/* Special-event instruments share the sleigh-console visual language. */
+.event-slider-panel{max-width:420px;margin:18px auto;padding:15px 20px 17px;border:3px solid #90c6db;background:linear-gradient(145deg,#173b56,#07182e);box-shadow:inset 0 0 0 3px #294f69,0 5px 0 #020b1a}
+.event-slider-panel.hide{display:none}
+.event-control-heading{font-size:clamp(11px,2.7vw,15px);letter-spacing:.1em;color:#d9f3fb;text-align:center}
+.event-slider-labels{display:flex;justify-content:space-between;margin:16px 3px 4px;color:#ffe098;font-size:12px;letter-spacing:.08em}
+#event .event-slider{appearance:none;-webkit-appearance:none;display:block;width:100%;height:28px;margin:0;touch-action:pan-y;background:linear-gradient(90deg,#77e0c3 var(--level,100%),#09213a var(--level,100%));border:3px solid #b6dce9;border-radius:0;box-shadow:inset 0 0 0 3px #315873;cursor:pointer}
+#event .event-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:29px;height:44px;background:linear-gradient(90deg,#b6d6e3,#f3fbff 48%,#89b2c7);border:3px solid #244c68;border-radius:2px;box-shadow:2px 3px #061426}
+#event .event-slider::-moz-range-thumb{width:24px;height:38px;background:#d6ecf5;border:3px solid #244c68;border-radius:2px;box-shadow:2px 3px #061426}
+#event .event-slider:disabled{opacity:.55}
+.event-slider-hint{margin-top:15px;color:#ffe098;font-size:12px;letter-spacing:.12em}
+#event .event-swipe{height:150px;max-width:420px;margin:18px auto;border:3px solid #90c6db;background:linear-gradient(145deg,#173b56,#07182e);box-shadow:inset 0 0 0 3px #294f69,0 5px 0 #020b1a;touch-action:none}
+#event .event-swipe::after{content:attr(data-direction);color:#ffe098;font-size:clamp(52px,15vw,76px);line-height:1;text-shadow:0 3px #765529}
+#event .event-swipe[aria-disabled=true]{opacity:.55}
+@media(max-width:500px){.event-slider-panel{padding:12px 16px 14px}#event .event-swipe{height:120px}}
+
+/* Play Lock: a separate, readable instrument below the hold switch. */
+.hold-charge{width:min(100%,360px);margin:18px auto 4px;padding:12px 15px 10px;background:linear-gradient(180deg,#193c58,#0a2039);border:2px solid #82bbd1;box-shadow:inset 0 0 0 2px #315c75,0 5px 0 #031021;text-align:left}
+.hold-charge.hide{display:none}
+.hold-charge-head{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#c6e7f2;font-size:12px;letter-spacing:.1em}
+.hold-charge-head strong{color:#ffe28c;font-size:20px;letter-spacing:0;font-variant-numeric:tabular-nums}
+.hold-charge-meter{height:22px;margin-top:8px;padding:3px;border:2px solid #b5dce7;background:#061427;box-shadow:inset 0 0 0 1px #28536b;overflow:hidden}
+.hold-charge-meter span{display:block;width:0;height:100%;background:repeating-linear-gradient(90deg,transparent 0 15px,#114c55 15px 18px),linear-gradient(90deg,#50bea9,#afffe3);box-shadow:0 0 12px #80f9dc;transition:width .06s linear}
+.hold-charge-label{margin-top:8px;color:#9ac8d9;font-size:11px;letter-spacing:.1em;text-align:center}
+.hold-charge.charged{border-color:#ffdc78;box-shadow:inset 0 0 0 2px #766539,0 5px 0 #031021,0 0 18px #f7cc6555}
+.hold-charge.charged .hold-charge-label{color:#ffe28c}
+#event .event-power.holding{transform:translateY(4px);filter:brightness(1.12);box-shadow:0 2px 0 #06341b,0 0 20px #7afecb88}
+#event .event-power.charged{box-shadow:0 2px 0 #06341b,0 0 25px #ffe68d99;filter:brightness(1.18)}
+@media (prefers-reduced-motion:reduce){.hold-charge-meter span{transition:none}}
+
+/* Keep the active event in focus while the command room recedes behind it. */
+body.player-event-active::before{content:'';position:fixed;inset:0;z-index:20;background:rgba(2,9,25,.82)}
+body.player-event-active #event.special-event:not(.hide){position:fixed;z-index:21;top:50%;left:50%;transform:translate(-50%,-50%);width:min(94vw,680px);max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain;margin:0;box-shadow:inset 0 0 0 3px #574126,inset 0 6px 0 #dbbd78,0 8px 0 #020b1a,0 0 32px #000b1d}
