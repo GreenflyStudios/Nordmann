@@ -62,3 +62,17 @@
 @media(max-width:700px){.game-running .show-grid{grid-template-columns:1fr}.game-running .join-panel .qr{width:min(145px,30vw)}.header-tools{gap:4px}.show-screen .event-panel:not(.hide){width:92vw}}
 @media(prefers-reduced-motion:reduce){.show-screen .event-panel:not(.hide){animation:none}}
 .event-active::before{content:'';position:fixed;inset:0;z-index:34;background:#02091de8;pointer-events:none}
+
+/* The opening scene is for assembling the crew; the dashboard is the launch scene. */
+.crew-lobby-copy{display:none}
+.game-lobby .route-hero,.game-lobby .journey-panel,.game-lobby #screen-mission{display:none}
+.game-lobby .show-grid{grid-template-columns:minmax(0,1.3fr) minmax(270px,.7fr);gap:clamp(14px,2vw,30px);align-items:stretch;margin:clamp(18px,4vh,48px) auto 0;max-width:1450px}
+.game-lobby .show-main,.game-lobby .show-side{display:block}
+.game-lobby .team-panel,.game-lobby .join-panel{height:100%;min-height:clamp(310px,55vh,600px);padding:clamp(20px,3vw,48px)}
+.game-lobby .team-head{align-items:flex-start}.game-lobby .team-head h2{font-size:clamp(25px,3vw,46px);margin-top:12px}.game-lobby .crew-lobby-copy{display:block;max-width:35em;color:#bed9e7;font-size:clamp(13px,1.2vw,19px);font-weight:600;line-height:1.5;text-transform:none}.game-lobby .players{max-height:42vh;margin-top:clamp(20px,3vh,36px);gap:10px}.game-lobby .crew-badge{font-size:clamp(12px,1vw,17px)}
+.game-lobby .join-panel{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}.game-lobby .join-panel h2{font-size:clamp(28px,3vw,48px);margin:0}.game-lobby .join-panel .qr{width:min(27vw,30vh,270px)}.game-lobby .join-panel #url{overflow-wrap:anywhere;max-width:100%}
+.launch-transition .show-side{animation:launch-fade .7s ease-in both;pointer-events:none}.launch-transition .route-hero,.launch-transition .journey-panel,.launch-transition .team-panel{animation:launch-reveal .6s .45s both}
+.join-faded .show-side{display:none}.join-faded .show-grid,.game-running.join-faded .show-grid{grid-template-columns:minmax(0,1fr)}
+@keyframes launch-fade{to{opacity:0;transform:translateY(-12px)}}@keyframes launch-reveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:700px){.game-lobby .show-grid{grid-template-columns:1fr;margin-top:16px}.game-lobby .team-panel,.game-lobby .join-panel{min-height:0;padding:20px}.game-lobby .show-main{order:2}.game-lobby .join-panel .qr{width:min(42vw,220px)}.game-lobby .players{max-height:none}.game-lobby .crew-lobby-copy{margin-bottom:0}}
+@media(prefers-reduced-motion:reduce){.launch-transition .show-side,.launch-transition .route-hero,.launch-transition .journey-panel,.launch-transition .team-panel{animation:none}.launch-transition .show-side{opacity:0}}
